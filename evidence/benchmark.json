@@ -1,0 +1,342 @@
+{
+  "seed": 1399875950,
+  "warmups": 36,
+  "groups": [
+    "single",
+    "short",
+    "inset",
+    "marked",
+    "tight",
+    "plain"
+  ],
+  "design": "Synthetic fixed-pitch copy. 108 per group. Same input and height ceiling. All six method orders equally represented. Single thread, no timeout. Exact returns all heights. Other methods return one layout.",
+  "measures": "Wins count lower exact score when both fit. Missed counts baseline failures on exact-feasible jobs. Gaps exclude misses. Timings exclude independent witness checks. RSS is Linux process peak.",
+  "all": {
+    "jobs": 648,
+    "feasible": 615,
+    "infeasible": 33,
+    "greedy": {
+      "wins": 411,
+      "ties": 196,
+      "missed": 8,
+      "maxGap": 281,
+      "totalGap": 18132
+    },
+    "sequential": {
+      "wins": 3,
+      "ties": 612,
+      "missed": 0,
+      "maxGap": 319,
+      "totalGap": 581
+    }
+  },
+  "byGroup": {
+    "single": {
+      "jobs": 108,
+      "feasible": 108,
+      "infeasible": 0,
+      "greedy": {
+        "wins": 89,
+        "ties": 19,
+        "missed": 0,
+        "maxGap": 126,
+        "totalGap": 3789
+      },
+      "sequential": {
+        "wins": 0,
+        "ties": 108,
+        "missed": 0,
+        "maxGap": 0,
+        "totalGap": 0
+      }
+    },
+    "short": {
+      "jobs": 108,
+      "feasible": 108,
+      "infeasible": 0,
+      "greedy": {
+        "wins": 33,
+        "ties": 75,
+        "missed": 0,
+        "maxGap": 108,
+        "totalGap": 1076
+      },
+      "sequential": {
+        "wins": 1,
+        "ties": 107,
+        "missed": 0,
+        "maxGap": 19,
+        "totalGap": 19
+      }
+    },
+    "inset": {
+      "jobs": 108,
+      "feasible": 106,
+      "infeasible": 2,
+      "greedy": {
+        "wins": 68,
+        "ties": 36,
+        "missed": 2,
+        "maxGap": 179,
+        "totalGap": 2979
+      },
+      "sequential": {
+        "wins": 0,
+        "ties": 106,
+        "missed": 0,
+        "maxGap": 0,
+        "totalGap": 0
+      }
+    },
+    "marked": {
+      "jobs": 108,
+      "feasible": 108,
+      "infeasible": 0,
+      "greedy": {
+        "wins": 91,
+        "ties": 12,
+        "missed": 5,
+        "maxGap": 169,
+        "totalGap": 4889
+      },
+      "sequential": {
+        "wins": 1,
+        "ties": 107,
+        "missed": 0,
+        "maxGap": 319,
+        "totalGap": 319
+      }
+    },
+    "tight": {
+      "jobs": 108,
+      "feasible": 77,
+      "infeasible": 31,
+      "greedy": {
+        "wins": 62,
+        "ties": 14,
+        "missed": 1,
+        "maxGap": 281,
+        "totalGap": 2936
+      },
+      "sequential": {
+        "wins": 1,
+        "ties": 76,
+        "missed": 0,
+        "maxGap": 243,
+        "totalGap": 243
+      }
+    },
+    "plain": {
+      "jobs": 108,
+      "feasible": 108,
+      "infeasible": 0,
+      "greedy": {
+        "wins": 68,
+        "ties": 40,
+        "missed": 0,
+        "maxGap": 178,
+        "totalGap": 2463
+      },
+      "sequential": {
+        "wins": 0,
+        "ties": 108,
+        "missed": 0,
+        "maxGap": 0,
+        "totalGap": 0
+      }
+    }
+  },
+  "examples": {
+    "beatsBoth": {
+      "job": {
+        "width": 43,
+        "inset": 13,
+        "depth": 7,
+        "paragraphs": [
+          "d oooooo~oo sssss~ssss ffffff p www mmmmmmmmmm iii pp hhhhhhhhh eeeee x",
+          "zzz~zzzzz pp~ppp kkkkkkkk vvvvv uuuu uuu z nn jjjjjj ii~iiii ssss mm~mmm mmm ddddd",
+          "cccc~cc qqqqqqq ppppp gggg ccccccc eee m jjjj aaaaa cc ccc bbb rr~rrr ff uuuu~uuuuuu gg~ggggg eeeeee xxx dddddddd mmm~mmm ccc~ccccccc gg cccc mmm"
+        ]
+      },
+      "limit": 8,
+      "group": "tight",
+      "costs": {
+        "greedy": 701,
+        "sequential": 663,
+        "exact": 420
+      }
+    },
+    "tie": {
+      "job": {
+        "width": 14,
+        "inset": 0,
+        "depth": 0,
+        "paragraphs": [
+          "oo",
+          "uuuuu qqqqqqq ddddddddd b iii",
+          "qqqqqqqq",
+          "xxxx",
+          "a vvvvvvvv kkkk",
+          "iiiiiiiii"
+        ]
+      },
+      "limit": 40,
+      "group": "short",
+      "costs": {
+        "sequential": 42,
+        "greedy": 42,
+        "exact": 42
+      }
+    },
+    "greedyMiss": {
+      "job": {
+        "width": 18,
+        "inset": 3,
+        "depth": 5,
+        "paragraphs": [
+          "aa xxxxxxxx n vvv~vvv uuu~uuu",
+          "aaaaaa~aaaa fff~fffff oo ccccc ff hhhh~hh k mmm iiiiiii~ii dddd"
+        ]
+      },
+      "limit": 40,
+      "group": "marked",
+      "costs": {
+        "exact": 179,
+        "sequential": 179,
+        "greedy": null
+      }
+    },
+    "sequentialMiss": null,
+    "noFit": {
+      "job": {
+        "width": 25,
+        "inset": 4,
+        "depth": 3,
+        "paragraphs": [
+          "rrr qq xxxxx ttt~tt aaaaaa~aa rrrrrrrr~rr",
+          "p jj oooo ppp ppppp nnnn jjj~jjjjj jjj~jjj kkkk~kkkk ssss~sss x qq~qqqqqqq oo~ooooo q yy qqq~qqqqq nnnnnn tttttttttt qq cc~ccccc pp~pppppp ii~iiiiii",
+          "g lllllllll nnnnnn~nnn vv~vvvv nnn nnnnnn~nn iiiiii dddd aa~aaaa f cccc~cc gg mm ttttt yyy~yy uuuu yyyy~yyy bbbbbb~bbbb qqq bbbb~bbbbb iiii~ii mmmmmmmmm gggg~ggggg bbb~bbbbbbb",
+          "zzz~zzz aaaa~aaaa nnnnnnnnnn xxx x ee~eeeeeee cccccc~ccc aa~aaa llll~llllll nnnnnnnnnn pp~ppp uu~uuuuuuuu nnnnnn xxxxxxxx aaaaaaaa rrrrr bbb~bbbb mm~mmm kkk~kk ddddd~ddddd aaaa~aaaa rrr zz~zzzzz cc~ccc"
+        ]
+      },
+      "limit": 11,
+      "group": "tight",
+      "costs": {
+        "exact": null,
+        "greedy": null,
+        "sequential": null
+      }
+    }
+  },
+  "stress": {
+    "job": {
+      "width": 64,
+      "inset": 14,
+      "depth": 8,
+      "paragraphs": [
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a"
+      ]
+    },
+    "fragments": 1200,
+    "heights": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "height": 24,
+    "score": 24
+  },
+  "longCase": {
+    "job": {
+      "width": 64,
+      "inset": 1,
+      "depth": 8,
+      "paragraphs": [
+        "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a"
+      ]
+    },
+    "heights": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "score": 29
+  },
+  "ms": {
+    "greedy": {
+      "p50": 0.02143,
+      "p95": 0.08661,
+      "max": 1.28664
+    },
+    "sequential": {
+      "p50": 0.2014,
+      "p95": 1.05329,
+      "max": 7.07721
+    },
+    "exact": {
+      "p50": 0.45737,
+      "p95": 1.1443,
+      "max": 5.69833
+    },
+    "stress": 14.31718,
+    "longSolve": 63.5241,
+    "longBaselines": 385.24331
+  },
+  "rssKiB": 195948
+}
