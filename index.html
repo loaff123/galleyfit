@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; img-src 'self' data:">
+<title>GalleyFit · Two-column proofs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<header><div class="bar wrap">
+ <div class="logo"><svg aria-hidden="true" width="34" height="36" viewBox="0 0 34 36"><path fill="#ef623b" d="M1 2h32v6H1zM1 12h14v22H1zm18 0h14v15H19z"/></svg>GalleyFit</div>
+ <button id="help" data-t="How it works|使用说明"></button>
+ <button id="lang">简体中文</button>
+</div></header>
+<main class="wrap">
+ <div class="title bar">
+  <div><small data-t="Fixed-pitch typesetting|等宽排版"></small><h1 data-t="Two-column proof|双栏校样"></h1></div>
+  <button id="reset" disabled data-t="Night market example|夜市示例"></button>
+  <button id="edit" class="primary" data-t="Edit copy & grid|编辑文稿与网格"></button>
+ </div>
+ <p role="alert" id="error"></p>
+ <div id="work" hidden>
+  <div class="board">
+   <div class="stage">
+    <div class="bar meta"><strong id="name"></strong><span id="grid"></span></div>
+    <div class="paper"><div id="preview"></div><div id="empty" hidden></div></div>
+    <div class="bar tools"><button id="zoom" aria-pressed="false" data-t="Actual size|原始尺寸"></button>
+    <button id="svg" class="primary" data-t="Save SVG ↓|下载 SVG ↓"></button></div>
+   </div>
+   <section class="controls">
+    <div class="bar"><label for="limit" data-t="Row limit per column|每栏行数上限"></label><output for="limit" id="value"></output></div>
+    <div class="bar slider"><button id="less" data-label="One fewer row|减少一行">−</button>
+    <input id="limit" type="range" min="1" max="40" value="12">
+    <button id="more" data-label="One more row|增加一行">+</button></div>
+    <div id="choices"></div>
+    <p id="note"></p>
+    <div id="metrics" aria-live="polite"></div>
+    <button id="min" data-t="Use shortest fit|使用最少行数"></button>
+   </section>
+  </div>
+  <section class="lower">
+   <div class="bar"><h2 data-t="Height trials|逐行试排"></h2><button id="input" data-t="Copy JSON ↓|原稿 JSON ↓"></button><button id="report" data-t="All heights JSON ↓|全高度 JSON ↓"></button></div>
+   <p data-t="Pick a row limit. Each cost is the best joint result within that limit. A dash means the copy cannot fit. Lower is better.|点选行数上限。每格显示不超过该行数时联合排版的最低代价。横线表示排不下，代价越低越好。"></p>
+   <div id="trials"></div>
+   <details><summary data-t="Read the selected proof as text|以文本查看所选校样"></summary><div id="text"></div></details>
+  </section>
+ </div>
+</main>
+<footer class="wrap"><span data-t="Computed here in your browser. Save before reloading. The night market story is fictional.|在浏览器内实时计算。刷新前请保存。夜市文稿为虚构示例。"></span> · <a href="./LICENSE">MIT</a></footer>
+<dialog id="guide" aria-labelledby="gd">
+ <h2 id="gd" data-t="How it works|使用说明"></h2>
+ <p data-t="Try the night market at 12 rows, then add one row. The joint method chooses where to end each line and where to split the columns together. It can find a fit that other methods miss.|将夜市示例设为 12 行，再增加一行。联合排版同时决定换行和分栏，有时能找到其他方法遗漏的可行排法。"></p>
+ <p data-t="Greedy fills each line first. Sequential keeps one lowest line cost for each total line count. Both then choose the best legal split. A missed fit means that method found none.|贪心法先填满每一行。分步法为每个总行数保留一种行代价最低的排法。两者最后才选择最佳合法分栏位置。未找到仅指该方法未找到。"></p>
+ <p data-t="Both columns must contain text. The left must cover the ornament. A paragraph crossing the gutter needs at least two lines on each side. Two marked hyphen breaks cannot follow each other. Red ticks mark paragraph ends.|两栏都须有文字，左栏要覆盖全部图饰行。跨栏段落在两边都至少有两行，不可连续两行使用断词标记。红色短线标出段末。"></p>
+ <p data-t="Cost adds squared unused cells on non-final lines of each paragraph, 36 per discretionary hyphen and 16 times the squared height difference. These are design choices. Inspect the proof before printing.|代价为每段非末行空格数的平方和，每次断词加 36，再加两栏行数差平方的 16 倍。这些是设计取舍。印刷前请检查校样。"></p>
+ <button class="close" data-t="Close|关闭"></button>
+</dialog>
+<dialog id="editor" aria-labelledby="ed">
+ <h2 id="ed" data-t="Copy & grid|文稿与网格"></h2>
+ <div class="fields">
+  <label><span data-t="Column cells|每栏格数"></span><input id="width" type="number" min="12" max="64"></label>
+  <label><span data-t="Inset cells|占位格数"></span><input id="inset" type="number" min="0" max="58"></label>
+  <label><span data-t="Inset rows|占位行数"></span><input id="depth" type="number" min="0" max="8"></label>
+ </div>
+ <p data-t="Use 12–64 cells. Reserve up to 8 rows at top left, leaving at least 6 text cells. Set both inset fields to 0 to remove the ornament.|每栏 12–64 格。左上角最多占 8 行，每行至少留 6 格文字。两个占位值均设为 0 可取消图饰。"></p>
+ <label for="copy" data-t="Copy · one paragraph per line|正文 · 每行一段"></label>
+ <textarea id="copy" rows="10" spellcheck="false"></textarea>
+ <p data-t="Printable ASCII only. Use single spaces and mark optional breaks like print~maker. Up to 24 paragraphs, 6,000 characters and 1,200 word fragments.|正文仅支持可打印 ASCII。用单个空格分词，以 print~maker 标出可选断词点。最多 24 段、6000 个字符和 1200 个词段。"></p>
+ <p id="invalid" role="alert"></p>
+ <div class="bar"><button class="close" data-t="Cancel|取消"></button><button id="apply" class="primary" data-t="Set type|排版"></button></div>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</html>
