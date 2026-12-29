@@ -1,6 +1,6 @@
 # GalleyFit
 
-[简体中文](#简体中文)
+[Open GalleyFit](https://loaff123.github.io/galleyfit/) · [简体中文](#简体中文)
 
 The night market story fits two 12-row columns, but only if the middle paragraph breaks across the gutter. Give it one more row and that paragraph can start at the top of the second column. GalleyFit shows both proofs and the cost of the tighter page.
 
